@@ -59,8 +59,18 @@ fn goals_methods() -> Vec<MatomoMethod> {
             "addGoal",
             "Create a new conversion goal for a site. Returns the new goal id.",
             vec![
-                param("idSite", true, ParameterType::Integer, "The site ID the goal belongs to."),
-                param("name", true, ParameterType::String, "Human-readable goal name."),
+                param(
+                    "idSite",
+                    true,
+                    ParameterType::Integer,
+                    "The site ID the goal belongs to.",
+                ),
+                param(
+                    "name",
+                    true,
+                    ParameterType::String,
+                    "Human-readable goal name.",
+                ),
                 param(
                     "matchAttribute",
                     true,
@@ -81,15 +91,30 @@ fn goals_methods() -> Vec<MatomoMethod> {
                     ParameterType::String,
                     "How to match the pattern: contains, exact, or regex.",
                 ),
-                param("caseSensitive", false, ParameterType::Boolean, "Case-sensitive matching. Default false."),
-                param("revenue", false, ParameterType::Float, "Revenue attributed to each conversion. Default 0."),
+                param(
+                    "caseSensitive",
+                    false,
+                    ParameterType::Boolean,
+                    "Case-sensitive matching. Default false.",
+                ),
+                param(
+                    "revenue",
+                    false,
+                    ParameterType::Float,
+                    "Revenue attributed to each conversion. Default 0.",
+                ),
                 param(
                     "allowMultipleConversionsPerVisit",
                     false,
                     ParameterType::Boolean,
                     "Count more than one conversion per visit. Default false.",
                 ),
-                param("description", false, ParameterType::String, "Optional goal description."),
+                param(
+                    "description",
+                    false,
+                    ParameterType::String,
+                    "Optional goal description.",
+                ),
                 param(
                     "useEventValueAsRevenue",
                     false,
@@ -103,21 +128,66 @@ fn goals_methods() -> Vec<MatomoMethod> {
             "updateGoal",
             "Update an existing conversion goal.",
             vec![
-                param("idSite", true, ParameterType::Integer, "The site ID the goal belongs to."),
-                param("idGoal", true, ParameterType::Integer, "The id of the goal to update."),
-                param("name", true, ParameterType::String, "Human-readable goal name."),
-                param("matchAttribute", true, ParameterType::String, "What triggers the goal (see addGoal)."),
-                param("pattern", true, ParameterType::String, "Pattern matched against the matchAttribute."),
-                param("patternType", true, ParameterType::String, "contains, exact, or regex."),
-                param("caseSensitive", false, ParameterType::Boolean, "Case-sensitive matching. Default false."),
-                param("revenue", false, ParameterType::Float, "Revenue per conversion. Default 0."),
+                param(
+                    "idSite",
+                    true,
+                    ParameterType::Integer,
+                    "The site ID the goal belongs to.",
+                ),
+                param(
+                    "idGoal",
+                    true,
+                    ParameterType::Integer,
+                    "The id of the goal to update.",
+                ),
+                param(
+                    "name",
+                    true,
+                    ParameterType::String,
+                    "Human-readable goal name.",
+                ),
+                param(
+                    "matchAttribute",
+                    true,
+                    ParameterType::String,
+                    "What triggers the goal (see addGoal).",
+                ),
+                param(
+                    "pattern",
+                    true,
+                    ParameterType::String,
+                    "Pattern matched against the matchAttribute.",
+                ),
+                param(
+                    "patternType",
+                    true,
+                    ParameterType::String,
+                    "contains, exact, or regex.",
+                ),
+                param(
+                    "caseSensitive",
+                    false,
+                    ParameterType::Boolean,
+                    "Case-sensitive matching. Default false.",
+                ),
+                param(
+                    "revenue",
+                    false,
+                    ParameterType::Float,
+                    "Revenue per conversion. Default 0.",
+                ),
                 param(
                     "allowMultipleConversionsPerVisit",
                     false,
                     ParameterType::Boolean,
                     "Count multiple conversions per visit. Default false.",
                 ),
-                param("description", false, ParameterType::String, "Optional goal description."),
+                param(
+                    "description",
+                    false,
+                    ParameterType::String,
+                    "Optional goal description.",
+                ),
                 param(
                     "useEventValueAsRevenue",
                     false,
@@ -131,8 +201,18 @@ fn goals_methods() -> Vec<MatomoMethod> {
             "deleteGoal",
             "Delete a conversion goal (soft delete).",
             vec![
-                param("idSite", true, ParameterType::Integer, "The site ID the goal belongs to."),
-                param("idGoal", true, ParameterType::Integer, "The id of the goal to delete."),
+                param(
+                    "idSite",
+                    true,
+                    ParameterType::Integer,
+                    "The site ID the goal belongs to.",
+                ),
+                param(
+                    "idGoal",
+                    true,
+                    ParameterType::Integer,
+                    "The id of the goal to delete.",
+                ),
             ],
         ),
     ]
@@ -153,17 +233,42 @@ fn funnels_methods() -> Vec<MatomoMethod> {
                     ParameterType::Integer,
                     "The funnel id to upsert. For a goal-attached funnel this is the goal id.",
                 ),
-                param("idSite", true, ParameterType::Integer, "The site ID the funnel belongs to."),
-                param("name", true, ParameterType::String, "Human-readable funnel name."),
+                param(
+                    "idSite",
+                    true,
+                    ParameterType::Integer,
+                    "The site ID the funnel belongs to.",
+                ),
+                param(
+                    "name",
+                    true,
+                    ParameterType::String,
+                    "Human-readable funnel name.",
+                ),
                 param(
                     "steps",
                     true,
                     ParameterType::String,
                     "JSON-encoded array of funnel steps, each { name, pattern, pattern_type }.",
                 ),
-                param("goalId", false, ParameterType::Integer, "Optional goal id the funnel is attached to."),
-                param("active", false, ParameterType::Boolean, "Whether the funnel is active. Default false."),
-                param("strictMode", false, ParameterType::Boolean, "Enforce strict step ordering. Default false."),
+                param(
+                    "goalId",
+                    false,
+                    ParameterType::Integer,
+                    "Optional goal id the funnel is attached to.",
+                ),
+                param(
+                    "active",
+                    false,
+                    ParameterType::Boolean,
+                    "Whether the funnel is active. Default false.",
+                ),
+                param(
+                    "strictMode",
+                    false,
+                    ParameterType::Boolean,
+                    "Enforce strict step ordering. Default false.",
+                ),
                 param(
                     "stepTimeLimit",
                     false,
@@ -177,8 +282,18 @@ fn funnels_methods() -> Vec<MatomoMethod> {
             "deleteFunnel",
             "Delete a funnel. Requires the Funnels plugin on the instance.",
             vec![
-                param("idSite", true, ParameterType::Integer, "The site ID the funnel belongs to."),
-                param("idFunnel", true, ParameterType::Integer, "The id of the funnel to delete."),
+                param(
+                    "idSite",
+                    true,
+                    ParameterType::Integer,
+                    "The site ID the funnel belongs to.",
+                ),
+                param(
+                    "idFunnel",
+                    true,
+                    ParameterType::Integer,
+                    "The id of the funnel to delete.",
+                ),
             ],
         ),
     ]
@@ -255,7 +370,10 @@ mod tests {
             .expect("Funnels_updateFunnel tool missing");
         assert_eq!(upf.module, "Funnels");
         assert_eq!(upf.action, "updateFunnel");
-        assert!(upf.parameters.iter().any(|p| p.name == "steps" && p.required));
+        assert!(upf
+            .parameters
+            .iter()
+            .any(|p| p.name == "steps" && p.required));
     }
 
     #[test]
