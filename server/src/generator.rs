@@ -246,6 +246,49 @@ pub async fn generate_openapi_spec(
     Ok(spec)
 }
 
+/// Inject curated write methods into an existing spec as callable tool paths.
+///
+/// Used only when write mode is enabled (`--enable-writes`). Works for a spec built by
+/// live introspection AND for one loaded from a cached `--openapi` file. Idempotent:
+/// a method whose path already exists is skipped, so introspected report tools stay
+/// authoritative and re-injection never duplicates paths.
+pub fn append_write_methods(spec: &mut OpenApiSpec, methods: &[MatomoMethod]) {
+    let mut tag_names: std::collections::HashSet<String> = spec
+        .tags
+        .as_ref()
+        .map(|tags| tags.iter().map(|t| t.name.clone()).collect())
+        .unwrap_or_default();
+
+    for method in methods {
+        let method_path = format!(
+            "/index.php?module=API&method={}.{}&format=json",
+            method.module, method.action
+        );
+
+        // Never clobber an existing (report) path.
+        if spec.paths.contains_key(&method_path) {
+            continue;
+        }
+
+        let operation = create_operation(method);
+        spec.paths.insert(
+            method_path,
+            PathItem {
+                get: Some(operation),
+                post: None,
+            },
+        );
+
+        if !tag_names.contains(&method.module) {
+            tag_names.insert(method.module.clone());
+            spec.tags.get_or_insert_with(Vec::new).push(Tag {
+                name: method.module.clone(),
+                description: Some(format!("{} module API methods", method.module)),
+            });
+        }
+    }
+}
+
 /// Build OpenAPI specification from Matomo methods
 fn build_openapi_spec(methods: &[MatomoMethod], base_url: &str, version: &str) -> OpenApiSpec {
     let mut paths: IndexMap<String, PathItem> = IndexMap::new();

@@ -1,6 +1,6 @@
 [package]
 name = "mcp-matomo"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 description = "MCP server for Matomo Analytics API - Query your analytics data with Claude"
 authors = ["François-Guillaume Ribreau <rust@fgribreau.com>"]
@@ -53,3 +53,7 @@ indexmap = { version = "2.0", features = ["serde"] }
 # HTML parsing for API reference
 scraper = "0.22"
 regex = "1.11"
+
+[dev-dependencies]
+# Property-based testing (write-method operation_id round-trip invariant)
+proptest = "1"

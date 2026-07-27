@@ -329,6 +329,24 @@ The MCP server dynamically generates tools based on your Matomo instance's API. 
 
 > **Note:** The exact tools available depend on your Matomo instance configuration and installed plugins. Use `--url` to dynamically discover all available methods for your specific instance.
 
+### Writing data (opt-in)
+
+The server is **read-only by default**: every tool above only queries data. A curated set of
+mutating tools for **Goals** and **Funnels** is exposed only when you pass `--enable-writes`
+(or set `MCP_MATOMO_ENABLE_WRITES=true`). Without the flag none of these appear, so the LLM
+cannot mutate an instance you meant to observe. The token you configure must have write
+permission on the target site, and the Funnels tools require the Funnels plugin.
+
+| Tool | Description |
+|------|-------------|
+| `Goals_addGoal` | Create a conversion goal (returns the new goal id) |
+| `Goals_updateGoal` | Update an existing conversion goal |
+| `Goals_deleteGoal` | Delete a conversion goal |
+| `Funnels_updateFunnel` | Create or update a funnel (upsert) — requires the Funnels plugin |
+| `Funnels_deleteFunnel` | Delete a funnel — requires the Funnels plugin |
+
+The destructive management surface (deleting sites, users, …) is intentionally left out.
+
 ## CLI Reference
 
 The MCP server can either introspect Matomo dynamically or use a pre-generated OpenAPI spec:
@@ -351,11 +369,22 @@ Options:
   -s, --site-id <SITE_ID>    Site ID for API introspection [default: 1]
                              [env: MCP_MATOMO_SITE_ID]
 
+  -H, --header <HEADER>      Extra HTTP header on every request ("Key:Value")
+                             Repeatable; also MCP_MATOMO_EXTRA_HEADERS
+
+      --enable-writes        Expose the curated Goals/Funnels write tools
+                             Read-only by default; off unless set [default: false]
+                             [env: MCP_MATOMO_ENABLE_WRITES]
+
   -h, --help                 Print help
   -V, --version              Print version
 ```
 
 **Note:** Either `--url` or `--openapi` must be provided.
+
+| Env var | Default | Effect |
+|---------|---------|--------|
+| `MCP_MATOMO_ENABLE_WRITES` | `false` | When `true`, exposes the Goals/Funnels write tools. Leave unset to stay read-only. |
 
 ---
 

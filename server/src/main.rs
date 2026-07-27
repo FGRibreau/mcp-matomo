@@ -6,6 +6,7 @@ mod parser;
 mod schema_inference;
 mod service;
 mod types;
+mod write_methods;
 
 use anyhow::{Context, Result};
 use clap::Parser;
@@ -54,6 +55,11 @@ struct Args {
     /// Works alongside MCP_MATOMO_EXTRA_HEADERS environment variable
     #[arg(short = 'H', long = "header")]
     headers: Vec<String>,
+
+    /// Enable write tools (create/update/delete Goals and Funnels).
+    /// Read-only by default: without this flag no mutating tool is exposed.
+    #[arg(long, env = "MCP_MATOMO_ENABLE_WRITES", default_value_t = false)]
+    enable_writes: bool,
 }
 
 #[tokio::main]
@@ -75,7 +81,7 @@ async fn main() -> Result<()> {
         parse_cli_headers(&args.headers).context("Failed to parse --header arguments")?;
 
     // Determine how to get the OpenAPI spec
-    let spec = if let Some(url) = &args.url {
+    let mut spec = if let Some(url) = &args.url {
         // Generate spec by introspecting Matomo instance
         info!("Introspecting Matomo instance at: {}", url);
         let config = GeneratorConfig::new(url.clone(), args.token.clone())
@@ -107,6 +113,23 @@ async fn main() -> Result<()> {
         spec.info.title, spec.info.version
     );
     info!("Base URL: {:?}", spec.get_base_url());
+
+    // Write tools are OFF by default. Only expose the curated Goals/Funnels mutating
+    // tools when --enable-writes (MCP_MATOMO_ENABLE_WRITES) is set.
+    if args.enable_writes {
+        let writes = write_methods::curated_write_methods();
+        let count = writes.len();
+        generator::append_write_methods(&mut spec, &writes);
+        info!(
+            "Write mode ENABLED (--enable-writes): exposed {} write tools (Goals + Funnels)",
+            count
+        );
+    } else {
+        info!(
+            "Read-only mode (default). Set --enable-writes or MCP_MATOMO_ENABLE_WRITES=true \
+             to expose Goals/Funnels write tools."
+        );
+    }
 
     // Create the MCP service
     let service = MatomoService::new(spec, args.token, &cli_headers)
